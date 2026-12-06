@@ -1,58 +1,54 @@
-
-% Facts
-father(ravi,arun).
-father(ravi,bala).
-mother(priya,arun).
-mother(priya,bala).
-
-father(kumar,chitra).
-mother(latha,chitra).
-
-father(suresh,ravi).
-father(suresh,kumar).
-
+male(ram).
+male(raj).
 male(ravi).
 male(kumar).
-male(arun).
-male(bala).
 
+female(seetha).
 female(priya).
-female(latha).
-female(chitra).
+female(meena).
 
-% Rules
-parent(X,Y):-father(X,Y).
-parent(X,Y):-mother(X,Y).
+father(ram,raj).
+father(ram,ravi).
+father(kumar,priya).
 
-brother(X,Y):-
-    male(X),
-    parent(P,X),
-    parent(P,Y),
-    X\=Y.
+mother(seetha,raj).
+mother(seetha,ravi).
+mother(meena,priya).
 
-sister(X,Y):-
-    female(X),
-    parent(P,X),
-    parent(P,Y),
-    X\=Y.
+parent(Parent,Child) :-
+    father(Parent,Child).
 
-uncle(X,Y):-
-    brother(X,P),
-    parent(P,Y).
+parent(Parent,Child) :-
+    mother(Parent,Child).
 
-aunt(X,Y):-
-    sister(X,P),
-    parent(P,Y).
+brother(Person1,Person2) :-
+    male(Person1),
+    parent(Parent,Person1),
+    parent(Parent,Person2),
+    Person1 \= Person2.
 
-cousin(X,Y):-
-    parent(P1,X),
-    parent(P2,Y),
-    brother(P1,P2).
+sister(Person1,Person2) :-
+    female(Person1),
+    parent(Parent,Person1),
+    parent(Parent,Person2),
+    Person1 \= Person2.
 
+uncle(Uncle,Person) :-
+    male(Uncle),
+    parent(Parent,Person),
+    brother(Uncle,Parent).
+
+aunt(Aunt,Person) :-
+    female(Aunt),
+    parent(Parent,Person),
+    sister(Aunt,Parent).
+
+cousin(Person1,Person2) :-
+    parent(Parent1,Person1),
+    parent(Parent2,Person2),
+    brother(Parent1,Parent2).
 
 Queries: 
-parent(ravi,arun).
-brother(ravi,kumar).
-sister(priya,kumar).
-uncle(kumar,arun).
-cousin(arun,chitra).
+brother(raj,ravi).
+parent(ram,raj).
+cousin(raj,priya).
