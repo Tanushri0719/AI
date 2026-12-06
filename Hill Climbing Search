@@ -1,0 +1,15 @@
+def function(x):
+    return -x*x + 6*x
+
+x = 0
+
+while True:
+    if function(x+1) > function(x):
+        x = x+1
+    elif function(x-1) > function(x):
+        x = x-1
+    else:
+        break
+
+print("Maximum X:", x)
+print("Maximum Value:", function(x))
