@@ -1,25 +1,17 @@
+symptom(ravi,fever).
+symptom(ravi,cough).
+symptom(ravi,headache).
+symptom(ravi,cold).
 
-% Facts
-symptom(arun,fever).
-symptom(arun,cough).
-symptom(bala,headache).
-symptom(chitra,cold).
-symptom(chitra,cough).
+disease(Person,flu) :-
+    symptom(Person,fever),
+    symptom(Person,cough),
+    symptom(Person,headache).
 
-% Rules
-disease(P,flu):-
-    symptom(P,fever),
-    symptom(P,cough).
-
-disease(P,migraine):-
-    symptom(P,headache).
-
-disease(P,cold):-
-    symptom(P,cold),
-    symptom(P,cough).
+disease(Person,common_cold) :-
+    symptom(Person,cold),
+    symptom(Person,cough).
 
 
 Queries:
-disease(arun,D).
-disease(bala,D).
-disease(chitra,D).
+disease(ravi,Disease).
