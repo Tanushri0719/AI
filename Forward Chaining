@@ -1,0 +1,13 @@
+
+% Fact
+studies(ravi).
+
+% Rules
+gains_knowledge(X):-
+    studies(X).
+
+passes_exam(X):-
+    gains_knowledge(X).
+
+Queries:
+passes_exam(ravi).
