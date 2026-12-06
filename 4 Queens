@@ -1,0 +1,18 @@
+def solve(board, row):
+    if row == 4:
+        print(board)
+        return
+
+    for col in range(4):
+        safe = True
+
+        for i in range(row):
+            if board[i] == col or abs(board[i]-col) == row-i:
+                safe = False
+
+        if safe:
+            board[row] = col
+            solve(board, row+1)
+
+board = [-1] * 4
+solve(board, 0)
