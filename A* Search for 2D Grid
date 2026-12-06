@@ -1,0 +1,46 @@
+import heapq
+
+grid = [
+    [0,0,0,0],
+    [1,1,0,1],
+    [0,0,0,0],
+    [0,1,1,0]
+]
+
+start = (0,0)
+goal = (3,3)
+
+def heuristic(point):
+    return abs(point[0]-goal[0]) + abs(point[1]-goal[1])
+
+queue = [(heuristic(start), 0, start, [start])]
+visited = set()
+
+while queue:
+    f, cost, point, path = heapq.heappop(queue)
+
+    if point in visited:
+        continue
+
+    visited.add(point)
+
+    if point == goal:
+        print("Shortest Path:", path)
+        break
+
+    x, y = point
+
+    for dx, dy in [(0,1),(1,0),(0,-1),(-1,0)]:
+        nx, ny = x+dx, y+dy
+        next_point = (nx,ny)
+
+        if (0 <= nx < 4 and 0 <= ny < 4
+            and grid[nx][ny] == 0
+            and next_point not in visited):
+
+            new_cost = cost+1
+            new_path = path+[next_point]
+
+            heapq.heappush(queue, (
+                new_cost+heuristic(next_point),
+                new_cost, next_point, new_path))
