@@ -1,0 +1,33 @@
+
+% Facts: roads and distances
+road(a,b,4).
+road(a,c,2).
+road(b,c,1).
+road(b,d,5).
+road(c,d,8).
+
+% Roads work in both directions
+edge(X,Y,D):-road(X,Y,D).
+edge(X,Y,D):-road(Y,X,D).
+
+% Find routes without revisiting cities
+route(A,B,Path,Cost):-
+    travel(A,B,[A],RevPath,0,Cost),
+    reverse(RevPath,Path).
+
+travel(B,B,Visited,Visited,Cost,Cost).
+
+travel(A,B,Visited,Path,C0,Cost):-
+    edge(A,N,D),
+    \+ member(N,Visited),
+    C1 is C0+D,
+    travel(N,B,[N|Visited],Path,C1,Cost).
+
+% Find shortest route
+shortest(A,B,Path,Cost):-
+    setof(C-P,route(A,B,P,C),[Cost-Path|_]).
+
+Queries:
+route(a,d,P,C).
+shortest(a,d,P,C).
+shortest(a,b,P,C).
