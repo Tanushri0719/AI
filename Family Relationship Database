@@ -1,0 +1,58 @@
+
+% Facts
+father(ravi,arun).
+father(ravi,bala).
+mother(priya,arun).
+mother(priya,bala).
+
+father(kumar,chitra).
+mother(latha,chitra).
+
+father(suresh,ravi).
+father(suresh,kumar).
+
+male(ravi).
+male(kumar).
+male(arun).
+male(bala).
+
+female(priya).
+female(latha).
+female(chitra).
+
+% Rules
+parent(X,Y):-father(X,Y).
+parent(X,Y):-mother(X,Y).
+
+brother(X,Y):-
+    male(X),
+    parent(P,X),
+    parent(P,Y),
+    X\=Y.
+
+sister(X,Y):-
+    female(X),
+    parent(P,X),
+    parent(P,Y),
+    X\=Y.
+
+uncle(X,Y):-
+    brother(X,P),
+    parent(P,Y).
+
+aunt(X,Y):-
+    sister(X,P),
+    parent(P,Y).
+
+cousin(X,Y):-
+    parent(P1,X),
+    parent(P2,Y),
+    brother(P1,P2).
+
+
+Queries: 
+parent(ravi,arun).
+brother(ravi,kumar).
+sister(priya,kumar).
+uncle(kumar,arun).
+cousin(arun,chitra).
