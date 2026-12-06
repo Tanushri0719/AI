@@ -1,15 +1,16 @@
-% Facts
 student(arun,cse,21).
 student(bala,it,22).
 student(chitra,cse,20).
 student(divya,ece,21).
 
-% Rules
-dept(D,N):-student(N,D,_).
-above(A,N):-student(N,_,Age),Age>A.
+department(Student,Department) :-
+    student(Student,Department,Age).
+
+above_age(Student,GivenAge) :-
+    student(Student,Department,Age),
+    Age > GivenAge.
 
 
 Queries:
-dept(cse,N).
-above(20,N).
-student(N,D,A).
+department(Student,cse).
+above_age(Student,20).
