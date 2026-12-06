@@ -1,0 +1,25 @@
+
+% Facts
+symptom(arun,fever).
+symptom(arun,cough).
+symptom(bala,headache).
+symptom(chitra,cold).
+symptom(chitra,cough).
+
+% Rules
+disease(P,flu):-
+    symptom(P,fever),
+    symptom(P,cough).
+
+disease(P,migraine):-
+    symptom(P,headache).
+
+disease(P,cold):-
+    symptom(P,cold),
+    symptom(P,cough).
+
+
+Queries:
+disease(arun,D).
+disease(bala,D).
+disease(chitra,D).
