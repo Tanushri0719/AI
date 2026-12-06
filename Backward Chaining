@@ -1,0 +1,11 @@
+
+% Facts
+bird(parrot).
+healthy(parrot).
+
+% Rule
+can_fly(X):-
+    bird(X).
+
+Queries:
+can_fly(parrot).
